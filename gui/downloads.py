@@ -454,11 +454,14 @@ class DownLoadImport(QVBoxLayout):
             self.combo.addItems(self.packitems)
 
     def downLoad(self):
-        url = self.packname.text()
+        url = self.packname.text().strip()
         if not (url.startswith("ftp:") or url.startswith("http:") or url.startswith("https:")):
             ErrorBox(self.parent, "URL must start with a known protocol [http, https, ftp]")
             return
-        filename = os.path.split(url)
+        filename = os.path.split(url)[1]
+        if not filename:
+            ErrorBox(self.parent, "URL must end with a valid filename (for example: assetpack.zip)")
+            return
 
         if self.bckproc == None:
             tempdir = self.assets.tempDir()
@@ -472,6 +475,7 @@ class DownLoadImport(QVBoxLayout):
             self.bckproc.start()
             self.bckproc.finishmsg = "Download finished"
             self.bckproc.finished.connect(self.finishLoad)
+
 
     def par_listdownload(self, bckproc, *args):
         """
