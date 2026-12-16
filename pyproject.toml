@@ -6,4 +6,3 @@ dependencies = ["PySide6", "send2trash"]
 [project.entry-points."makehuman2.plugins"]
 make_outfit = "mh2_official_tools.make_outfit"
 camera_controls = "mh2_official_tools.camera_controls"
-mh2_asset_purge = "mh2_official_tools.mh2_asset_purge"
